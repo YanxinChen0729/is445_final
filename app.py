@@ -27,6 +27,7 @@ SOURCE_URL = "https://data.cdc.gov/d/i46a-9kgh"
 REPO_DATA_URL = (
     "https://github.com/YanxinChen0729/is445_final/blob/main/places_county_2025_slim.csv"
 )
+CODE_URL = "https://github.com/YanxinChen0729/is445_final/blob/main/app.py"
 MAP_URL = "https://cdn.jsdelivr.net/npm/vega-datasets@v1.29.0/data/us-10m.json"
 
 DATA_FILE = pathlib.Path(__file__).parent / "places_county_2025_slim.csv"
@@ -241,7 +242,7 @@ seen someone who could diagnose them.
     st.caption(
         "Alt text: U.S. county map of frequent mental distress. The darkest counties are in "
         "West Virginia and eastern Tennessee, with more dark counties in Louisiana and Arkansas. "
-        "I made this map from the same CDC PLACES data; county shapes come from the "
+        f"I made this map from the same CDC PLACES data ([code]({CODE_URL})); county shapes come from the "
         "[vega-datasets us-10m TopoJSON](https://github.com/vega/vega-datasets). Connecticut appears "
         "blank because its 2025 data uses new planning regions instead of the old county codes, and "
         "Kentucky and Pennsylvania are blank because the CDC has no 2023 survey estimates for them."
@@ -271,8 +272,9 @@ seen someone who could diagnose them.
         .mark_bar(color=HIGHLIGHT)
         .encode(
             x=alt.X("Group:O", sort=order, title="Counties grouped by share without health insurance",
-                    axis=alt.Axis(labelAngle=0)),
-            y=alt.Y(f"{DEPRESS}:Q", title="Ever diagnosed with depression (%)"),
+                    axis=alt.Axis(labelAngle=0, labelFontSize=13, titleFontSize=14)),
+            y=alt.Y(f"{DEPRESS}:Q", title="Ever diagnosed with depression (%)",
+                    axis=alt.Axis(labelFontSize=13, titleFontSize=14)),
         )
         .properties(width=650, height=320)
     )
@@ -288,7 +290,8 @@ seen someone who could diagnose them.
         f"Alt text: Bar chart of five county groups. Depression diagnoses are about {first_dep:.0f}% in "
         f"the counties with the fewest uninsured adults and drop to about {last_dep:.0f}% in the counties "
         "with the most uninsured adults. This chart can be explored with the keyboard: Tab to it, then use "
-        "the arrow keys (T for text, S for sound)."
+        "the arrow keys (T for text, S for sound). "
+        f"I made this chart from the CDC PLACES data ([code]({CODE_URL}))."
     )
 
     st.markdown(
@@ -404,7 +407,7 @@ with about:
 - Copy of the data used by this app: {REPO_DATA_URL}
 
 **Contextual visualizations:** the map and the health insurance bar chart are my own, made from the same
-CDC PLACES file with the code in this app (`app.py` in my GitHub repo).
+CDC PLACES file. The code that makes them is in this app's source file: {CODE_URL}
 
 **What I did to the data**
 - Kept 15 of the 40 health measures, using the **age-adjusted** versions so counties with older or younger
