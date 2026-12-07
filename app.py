@@ -285,7 +285,7 @@ seen someone who could diagnose them.
         ],
     )
     ins_bars = (
-        ins.groupby("Group", observed=True)[[UNINSURED, DEPRESS]].mean().reset_index()
+        ins.groupby("Group", observed=True)[[UNINSURED, DEPRESS, DISTRESS]].mean().reset_index()
     )
     order = ins_bars["Group"].astype(str).tolist()
     ins_bars["Group"] = ins_bars["Group"].astype(str)
@@ -308,6 +308,8 @@ seen someone who could diagnose them.
     render_maidr(ins_chart)
     first_dep = ins_bars[DEPRESS].iloc[0]
     last_dep = ins_bars[DEPRESS].iloc[-1]
+    first_dis = ins_bars[DISTRESS].iloc[0]
+    last_dis = ins_bars[DISTRESS].iloc[-1]
     st.caption(
         f"Alt text: Bar chart of five county groups. Depression diagnoses are about {first_dep:.0f}% in "
         f"the counties with the fewest uninsured adults and drop to about {last_dep:.0f}% in the counties "
@@ -321,10 +323,10 @@ seen someone who could diagnose them.
 One likely reason: a diagnosis needs a visit. In the fifth of counties where the most adults have no
 health insurance, the depression diagnosis rate is about **{last_dep:.0f}%**, lower than the
 **{first_dep:.0f}%** in the best-insured counties. Fewer diagnoses there probably do not mean people
-are doing better. Frequent mental distress, which does not need a doctor visit to be counted, tells a
-different story.
+are doing better. In those same counties, frequent mental distress, which does not need a doctor visit
+to be counted, is actually higher (about **{last_dis:.0f}%** vs. **{first_dis:.0f}%**).
 
-**A word of caution.** These are not counts of real people. The CDC builds these numbers with a
+**A word of caution.** These numbers are not direct counts. The CDC builds these numbers with a
 statistical model from a national phone survey plus Census data, so they are estimates, and every
 comparison here is between counties, not individuals. Correlation is not causation: food insecurity and
 mental distress may both come from something else, like poverty. Food insecurity estimates are also missing
@@ -450,6 +452,6 @@ CDC PLACES file. The code that makes them is in this app's source file: {CODE_UR
 **Use of AI tools:** I used Claude (Anthropic), December 2026, to help write the code for this app
 (data loading, the Altair charts, and the page layout) starting from the course template. Prompt, roughly:
 "Help me build my Part 3 Streamlit app from the course template using my PLACES data and Part 1 findings."
-I checked the numbers in the text against my Part 1 notebook, tested every control, and rewrote the text.
+I checked the numbers in the text against my Part 1 notebook, tested every control, and reviewed and edited the text.
 """
     )
