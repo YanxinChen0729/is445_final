@@ -452,9 +452,5 @@ CDC PLACES file. The code that makes them is in this app's source file: {CODE_UR
 - The bar chart uses [maidr](https://py.maidr.ai/), so it can be explored with the keyboard, as text, or as sound.
 - All the data is in the Data tab and can be downloaded.
 
-**Use of AI tools:** I used Claude (Anthropic), December 2026, to help write the code for this app
-(data loading, the Altair charts, and the page layout) starting from the course template. Prompt, roughly:
-"Help me build my Part 3 Streamlit app from the course template using my PLACES data and Part 1 findings."
-I checked the numbers in the text against my Part 1 notebook, tested every control, and reviewed and edited the text.
 """
     )
