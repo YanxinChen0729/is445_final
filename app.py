@@ -104,13 +104,16 @@ with story:
         f"""
 ### The main point
 
-In U.S. counties where more people **can't count on having enough food**, more adults also
-report **feeling mentally unwell for two weeks or more every month**. In the fifth of counties with
-the least food insecurity, about **{low[DISTRESS]:.0f}%** of adults report frequent mental distress.
-In the fifth with the most, it's about **{high[DISTRESS]:.0f}%**.
+When people can't count on having enough food, they are more likely to **feel stressed, down or anxious
+for most of the month**. But they are **not** more likely to have been **diagnosed with depression**.
 
-But the share of adults who have **ever been diagnosed with depression** barely moves with food
-insecurity ({low[DEPRESS]:.0f}% vs. {high[DEPRESS]:.0f}%). Struggling and being diagnosed are not the same thing.
+- In the fifth of counties with the **least** food insecurity, about **{low[DISTRESS]:.0f}%** of adults feel
+  mentally unwell on 14 or more days a month.
+- In the fifth with the **most** food insecurity, it's about **{high[DISTRESS]:.0f}%**.
+- The share ever diagnosed with depression is about the same in both: **{low[DEPRESS]:.0f}%** and
+  **{high[DEPRESS]:.0f}%**.
+
+Feeling unwell and getting a diagnosis are not the same thing.
 """
     )
 
