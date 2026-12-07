@@ -248,6 +248,28 @@ seen someone who could diagnose them.
         "Kentucky and Pennsylvania are blank because the CDC has no 2023 survey estimates for them."
     )
 
+    # Hover tooltips only work with a mouse. This lookup gives keyboard and
+    # screen reader users the same numbers: Tab to it, type a county name.
+    st.markdown(
+        "**Look up a county** (works without a mouse: Tab to the box, start typing a county name, "
+        "press Enter)."
+    )
+    county_list = sorted(df["County"].dropna().unique())
+    county_pick = st.selectbox(
+        "County to look up",
+        county_list,
+        index=county_list.index("Champaign, IL") if "Champaign, IL" in county_list else 0,
+    )
+    row = df[df["County"] == county_pick].iloc[0]
+
+    def fmt(v):
+        return "no estimate" if pd.isna(v) else f"{v:.1f}%"
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Frequent mental distress", fmt(row[DISTRESS]))
+    m2.metric("Ever diagnosed with depression", fmt(row[DEPRESS]))
+    m3.metric("Food insecurity", fmt(row[FOOD]))
+
     # --- Contextual visualization 2: insurance and diagnosis ----------------
     st.markdown("#### Why might diagnoses lag behind?")
     ins = df.dropna(subset=[UNINSURED, DEPRESS]).copy()
